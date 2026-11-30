@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hollowmoore-carnival
+    runtime: node
+    plan: free
+    buildCommand: base64 -d source.tar.gz.b64 | tar -xz && npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
